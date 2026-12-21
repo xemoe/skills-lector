@@ -4,7 +4,7 @@
  * `---` fences so a malformed YAML body never leaks into the rendered content.
  */
 
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 
 /** Strips a leading UTF-8 BOM, if present. */
 export function stripBom(text: string): string {
@@ -24,7 +24,9 @@ export function splitFrontmatter(text: string): { frontmatter: string; body: str
  */
 export function parseFrontmatterData(frontmatter: string): Record<string, unknown> {
     if (!frontmatter.trim()) return {};
-    const loaded = yaml.load(frontmatter);
+    const docs = yaml.loadAll(frontmatter);
+    if (docs.length > 1) throw new Error("expected a single YAML document in the frontmatter");
+    const loaded = docs[0];
     return loaded && typeof loaded === "object" && !Array.isArray(loaded)
         ? (loaded as Record<string, unknown>)
         : {};

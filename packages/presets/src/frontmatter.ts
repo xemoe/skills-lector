@@ -5,7 +5,7 @@
 // packages are deliberately decoupled (no shared path alias), so this keeps a
 // tiny local helper rather than coupling presets to core.
 
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 import type { InvocationState } from "./types.js";
@@ -18,7 +18,9 @@ const FRONTMATTER_RE = /^---[ \t]*\r?\n([\s\S]*?)\r?\n?---[ \t]*\r?\n?/;
 function parseFrontmatter(src: string): { data: Record<string, unknown>; content: string } {
     const match = src.match(FRONTMATTER_RE);
     if (!match) return { data: {}, content: src };
-    const loaded = yaml.load(match[1]);
+    const docs = yaml.loadAll(match[1]);
+    if (docs.length > 1) throw new Error("expected a single YAML document in the frontmatter");
+    const loaded = docs[0];
     const data =
         loaded && typeof loaded === "object" && !Array.isArray(loaded)
             ? (loaded as Record<string, unknown>)
