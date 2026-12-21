@@ -16,6 +16,12 @@ const nextConfig = {
         root: monorepoRoot,
     },
     outputFileTracingRoot: monorepoRoot,
+    // Next 16 `next dev` writes apps/web/AGENTS.md by default; the root CLAUDE.md
+    // already guides agents, so keep the working tree clean.
+    agentRules: false,
+    experimental: {
+        agentUpgrade: false,
+    },
 };
 
 // dev -> .next, build & start -> .next-build. Keeping the production build in a
