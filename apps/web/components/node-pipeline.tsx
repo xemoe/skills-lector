@@ -24,6 +24,9 @@ const GAP_Y = 60;
 /** Members per row before the pipeline wraps to a new (reversed) row. */
 const ROW_MAX = 5;
 const ACCENT = "#0e7490";
+/** xyflow 12's ratio paddings as the per-side inset xyflow 13 expects: (1 - 1/(1 + ratio)) / 2. */
+const FIT_VIEW_PADDING = "7.627%"; // ratio 0.18
+const CONTROLS_FIT_VIEW_PADDING = "4.545%"; // ratio 0.1, xyflow 12's default for the fit button
 
 const HANDLE_STYLE: React.CSSProperties = {
     opacity: 0,
@@ -162,7 +165,8 @@ export function NodePipeline({ pipeline }: { pipeline: Pipeline }) {
                     edges={flow.edges}
                     nodeTypes={NODE_TYPES}
                     fitView
-                    fitViewOptions={{ padding: 0.18 }}
+                    forceColorMode="light"
+                    fitViewOptions={{ padding: FIT_VIEW_PADDING }}
                     minZoom={0.2}
                     maxZoom={1.4}
                     nodesDraggable={false}
@@ -174,7 +178,11 @@ export function NodePipeline({ pipeline }: { pipeline: Pipeline }) {
                     proOptions={{ hideAttribution: true }}
                 >
                     <Background gap={20} size={1} color="#e2e8f0" />
-                    <Controls showInteractive={false} position="bottom-right" />
+                    <Controls
+                        showInteractive={false}
+                        position="bottom-right"
+                        fitViewOptions={{ padding: CONTROLS_FIT_VIEW_PADDING }}
+                    />
                 </ReactFlow>
             ) : (
                 <div className="flex h-full items-center justify-center text-sm text-muted-foreground">

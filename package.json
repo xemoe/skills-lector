@@ -15,7 +15,6 @@
         "start": "cd apps/web && npm run start",
         "start:autoport": "cd apps/web && npm run start:autoport",
         "start:portless": "cd apps/web && npm run start:portless",
-        "lint": "cd apps/web && npm run lint",
         "install:all": "npm install --prefix packages/core && npm install --prefix packages/presets && npm install --prefix apps/web"
     }
 }

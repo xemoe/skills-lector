@@ -3,7 +3,7 @@
 // importer (scripts/import-cheats.mjs) runs under bare `node` and cannot import
 // TS; cheats.ts imports this too (allowJs). ONE module means writer and reader
 // can never drift — a format mismatch would silently corrupt files.
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import {
     mkdirSync, readdirSync, readFileSync, writeFileSync, renameSync, existsSync,
 } from "node:fs";
@@ -84,7 +84,9 @@ export function serializeCheat(cheat) {
 export function parseCheatText(text, id) {
     const match = text.match(FRONTMATTER_RE);
     if (!match) throw new Error(`cheat ${id}: missing frontmatter`);
-    const loaded = yaml.load(match[1]);
+    const docs = yaml.loadAll(match[1]);
+    if (docs.length > 1) throw new Error(`cheat ${id}: expected a single YAML document in the frontmatter`);
+    const loaded = docs[0];
     const d = loaded && typeof loaded === "object" && !Array.isArray(loaded) ? loaded : {};
     const original = text.slice(match[0].length).replace(/\n+$/, "");
     return {

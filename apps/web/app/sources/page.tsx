@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ExternalLink, FolderOpen, GitBranch, Github, Package } from "lucide-react";
+import { ExternalLink, FolderOpen, GitBranch, Package } from "lucide-react";
+import { Github } from "@/components/icons";
 import { scanSkills } from "@lector/core/scanner";
 import {
     Card,

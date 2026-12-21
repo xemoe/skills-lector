@@ -1,6 +1,7 @@
 "use client";
 
-import { ExternalLink, FolderOpen, GitBranch, Github } from "lucide-react";
+import { ExternalLink, FolderOpen, GitBranch } from "lucide-react";
+import { Github } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import type { SkillSource } from "@lector/core/types";
 

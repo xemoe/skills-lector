@@ -2,7 +2,8 @@
 "use client";
 
 import Link from "next/link";
-import { FolderOpen, GitBranch, Github, Package, X } from "lucide-react";
+import { FolderOpen, GitBranch, Package, X } from "lucide-react";
+import { Github } from "@/components/icons";
 import {
     Card,
     CardAction,

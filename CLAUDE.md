@@ -15,7 +15,7 @@ Monorepo = one app + two packages:
 ## Monorepo layout
 
 ```
-package.json            Root orchestrator — delegates dev/build/start/lint to apps/web
+package.json            Root orchestrator — delegates dev/build/start to apps/web
 tsconfig.base.json      Shared compiler options (all packages extend it)
 apps/web/
   app/                  App Router pages + /api routes
@@ -48,7 +48,7 @@ npm run start:portless  # production server behind portless — https://lector-p
 
 After a fresh clone, run `npm run install:all` — a plain root `npm install` only covers the orchestrator, which has no dependencies.
 
-No test runner configured. `npm run build` is the type-correctness check; `npm run dev` is the feedback loop. (`npm run lint` exists but ESLint is not configured.) One self-contained assert test covers the flow-resolve helpers: `node --experimental-strip-types apps/web/lib/flow-resolve.test.mjs` (Node 22+).
+No test runner configured. `npm run build` is the type-correctness check; `npm run dev` is the feedback loop. One self-contained assert test covers the flow-resolve helpers: `node --experimental-strip-types apps/web/lib/flow-resolve.test.mjs` (Node 22+).
 
 ### Portless (HTTPS local URLs)
 
