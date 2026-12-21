@@ -5,11 +5,11 @@
     "description": "Preset engine — SQLite-backed bundles of skills + commands that can be activated to toggle disable-model-invocation in the personal scope. The only mutating surface in the project.",
     "type": "module",
     "dependencies": {
-        "better-sqlite3": "^13.2.0",
+        "better-sqlite3": "^12.11.1",
         "js-yaml": "^5.6.0"
     },
     "devDependencies": {
-        "@types/better-sqlite3": "^9.6.0",
+        "@types/better-sqlite3": "^7.6.13",
         "@types/node": "^22.10.7",
         "typescript": "^7.0.2"
     }

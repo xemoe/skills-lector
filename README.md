@@ -6,7 +6,7 @@ Runs entirely on your machine. Nothing leaves your computer.
 
 ## Quick start
 
-Requires Node.js 22.14+ and npm.
+Requires Node.js 20.9+ and npm.
 
 ```bash
 git clone https://github.com/xemoe/skills-lector.git
