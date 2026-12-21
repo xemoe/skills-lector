@@ -7,6 +7,9 @@ echo "==> Pulling latest from main..."
 git checkout main
 git pull origin main
 
+echo "==> Installing dependencies..."
+npm run install:all
+
 echo "==> Building..."
 npm run build
 
