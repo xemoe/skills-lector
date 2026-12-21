@@ -16,6 +16,12 @@ const nextConfig = {
         root: monorepoRoot,
     },
     outputFileTracingRoot: monorepoRoot,
+    // Next 16 blocks dev resources, hot reload included, on hosts other than
+    // localhost and *.localhost. Portless in LAN mode serves <name>.local, so
+    // allow the host that `dev:portless` passes in PORTLESS_URL.
+    allowedDevOrigins: process.env.PORTLESS_URL
+        ? [new URL(process.env.PORTLESS_URL).hostname]
+        : undefined,
     // Next 16 `next dev` writes apps/web/AGENTS.md by default; the root CLAUDE.md
     // already guides agents, so keep the working tree clean.
     agentRules: false,
