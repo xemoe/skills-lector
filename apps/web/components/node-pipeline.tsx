@@ -24,6 +24,8 @@ const GAP_Y = 60;
 /** Members per row before the pipeline wraps to a new (reversed) row. */
 const ROW_MAX = 5;
 const ACCENT = "#0e7490";
+/** xyflow 12's ratio padding 0.18 as the per-side inset xyflow 13 expects: (1 - 1/1.18) / 2. */
+const FIT_VIEW_PADDING = "7.627%";
 
 const HANDLE_STYLE: React.CSSProperties = {
     opacity: 0,
@@ -162,7 +164,8 @@ export function NodePipeline({ pipeline }: { pipeline: Pipeline }) {
                     edges={flow.edges}
                     nodeTypes={NODE_TYPES}
                     fitView
-                    fitViewOptions={{ padding: 0.18 }}
+                    className="light"
+                    fitViewOptions={{ padding: FIT_VIEW_PADDING }}
                     minZoom={0.2}
                     maxZoom={1.4}
                     nodesDraggable={false}
