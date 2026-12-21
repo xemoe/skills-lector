@@ -10,8 +10,7 @@
         "build": "cross-env NODE_OPTIONS=\"--require ./scripts/exfat-readlink-fix.cjs\" next build --turbopack",
         "start": "cross-env NODE_OPTIONS=\"--require ./scripts/exfat-readlink-fix.cjs\" next start -p 4317",
         "start:autoport": "cross-env NODE_OPTIONS=\"--require ./scripts/exfat-readlink-fix.cjs\" next start",
-        "start:portless": "portless --name lector-prod npm run start:autoport",
-        "lint": "next lint"
+        "start:portless": "portless --name lector-prod npm run start:autoport"
     },
     "dependencies": {
         "@tanstack/react-query": "^5.100.13",
