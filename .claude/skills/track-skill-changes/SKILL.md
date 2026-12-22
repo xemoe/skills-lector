@@ -1,6 +1,6 @@
 ---
 name: track-skill-changes
-description: Version-control the Claude skills and slash commands directories with git — set up a tracking repository over the skills/ and commands/ folders, review what changed, and commit snapshots so the history is preserved. Use this whenever the user wants to track, version, snapshot, back up, or review the history of their installed skills or slash commands — phrasings like "track my skills with git", "set up git for .claude/skills and .claude/commands", "commit my command changes", "what skills changed", "init a repo for my skills", "snapshot my Claude setup", or Thai phrasings such as "track การเปลี่ยนแปลง skill/command ด้วย git", "สร้าง git repo ให้ skills", "commit การเปลี่ยนแปลง skill". Trigger even when the user does not say "git" explicitly but clearly wants a history of, or a way to save, changes to their skills or commands.
+description: Version-control the Claude skills and slash commands directories with git — set up a tracking repository, review what changed, and commit snapshots. Use when the user wants to track, back up or review the history of their installed skills or commands, in English or Thai, even if they do not say "git".
 ---
 
 # Track Skill Changes

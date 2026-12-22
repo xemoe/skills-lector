@@ -1,6 +1,6 @@
 ---
 name: discover-popular-skills
-description: Find the most popular Claude Skills / slash-command repositories on GitHub, present a ranked top-10, and clone the chosen ones into ./vendor as git submodules. Use this whenever the user wants to discover, find, browse, search for, or explore popular Claude skills, Claude Code skills, or skill repositories — phrasings like "find popular Claude skills", "discover skills on GitHub", "what are the most popular Claude Code skills", "show me top Claude skills repos", "vendor a popular skill", or Thai phrasings such as "หา skill ยอดนิยม", "ค้นหา skill บน GitHub", "discover Claude skill ยอดนิยม", "ดู skill ที่คนใช้กันเยอะ". Also use it to refresh the discovery list after the GitHub repos may have changed, or to clone a discovered repo into vendor/. Trigger even when the user does not say "discover" literally but is clearly asking to find or browse popular Claude skills on GitHub.
+description: Find the most popular Claude Skills / slash-command repositories on GitHub, present a ranked top-10, and clone the chosen ones into ./vendor as git submodules. Use when the user wants to find, browse or refresh a list of popular Claude skills or skill repositories, or to vendor one of them, in English or Thai.
 ---
 
 # Discover Popular Skills
