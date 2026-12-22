@@ -14,7 +14,7 @@ External Claude Skills are vendored into this repo as **git submodules under `ve
 - **Installing a skill means copying that skill directory** into a location Claude Code discovers:
   - **personal** — `~/.claude/skills/` — the skill works in every project.
   - **project** — `<repo>/.claude/skills/` — the skill works only in this repo.
-- This repo lives on an exFAT volume, which cannot store symlinks, so installing **copies** the folder rather than linking it. That means an installed skill is a snapshot — to pick up upstream changes, re-run install and pick the `override` resolution when prompted (see [Handling install conflicts](#handling-install-conflicts)).
+- A checkout of this repo can be on an exFAT volume, which cannot store symlinks, so installing **copies** the folder rather than linking it. That means an installed skill is a snapshot — to pick up upstream changes, re-run install and pick the `override` resolution when prompted (see [Handling install conflicts](#handling-install-conflicts)).
 
 ## Helper script
 

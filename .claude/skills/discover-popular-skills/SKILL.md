@@ -104,7 +104,7 @@ Written at `.discover/results.json` at the repo root. The directory is git-ignor
 Notes:
 
 - Vendored status is **not stored** in the manifest. The `/discover` page (and the `status` subcommand) compute it at read time by cross-referencing `.gitmodules`, so the badge stays accurate even when the manifest predates a `clone`.
-- Always overwrite the manifest atomically (`writeFileSync` after `mkdirSync` of `.discover/`).
+- The script writes the whole manifest with one `writeFileSync`, after `mkdirSync` of `.discover/`.
 
 ## When the user is just exploring
 
@@ -118,4 +118,4 @@ GitHub star counts move. Re-run `search` to overwrite the manifest with a fresh 
 
 - GitHub search relevance is noisy. The default queries lean on `topic:claude-skills` and `topic:claude-code` to keep the signal high; widen with `--queries` only if the user complains about missing results.
 - The submodule entries are staged, not committed. Surface that fact when you finish, and let the user decide whether to commit and push.
-- This repo lives on an exFAT volume on the dev machine — that is fine for `git submodule add` (it stores objects, not symlinks), but the cloned working tree is what `install-vendor-skill` copies later, so a successful clone here is enough.
+- A checkout of this repo can be on an exFAT volume — that is fine for `git submodule add` (it stores objects, not symlinks), but the cloned working tree is what `install-vendor-skill` copies later, so a successful clone here is enough.
