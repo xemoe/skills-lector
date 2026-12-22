@@ -65,7 +65,7 @@ The script prefers the **GitHub CLI** (`gh`) when it is installed and authentica
    /skill-lector:vendor-install <skill-name>
    ```
 
-5. **Verify in the catalog** — open `npm run dev`, navigate to `/discover` to see the manifest, and the `Sources` view to see the new submodule listed.
+5. **Verify in the catalog** — run `npm run dev:portless`, navigate to `/discover` to see the manifest, and the `Sources` view to see the new submodule listed.
 
 ## The `/skill-lector:discover-skills` slash command
 

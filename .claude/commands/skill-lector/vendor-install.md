@@ -36,6 +36,6 @@ If the install fails with a `CONFLICT:` block and a comparison table, **stop**. 
    - `--on-conflict=rename`
 3. When the user is unsure, recommend **skip** or **rename** (both are non-destructive). Do not default to override.
 
-When finished, confirm the installed skill name and where it landed (or that the install was skipped). The user can verify it in the catalog with `npm run dev` then Rescan.
+When finished, confirm the installed skill name and where it landed (or that the install was skipped). The user can verify it in the catalog with `npm run dev:portless` then Rescan.
 
 For adding a new skills repository as a submodule, or updating vendored repos, use the `install-vendor-skill` skill.
