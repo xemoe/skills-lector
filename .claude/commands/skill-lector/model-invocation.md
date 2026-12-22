@@ -51,7 +51,7 @@ Interpret the arguments against that list:
 - **No arguments were given** — show the list above and ask which skill or command to change, and to what.
 
 When finished, confirm the item and its new state, and note that the user can see
-the badge change in the catalog after a Rescan (`npm run dev`).
+the badge change in the catalog after a Rescan (`npm run dev:portless`).
 
 For the full explanation of the setting, or to check it across many skills, use
 the `set-model-invocation` skill.

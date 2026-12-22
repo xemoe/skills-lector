@@ -444,7 +444,7 @@ function cmdSet(opts) {
     console.log(
         opts.dryRun
             ? "\nRe-run without --dry-run to apply."
-            : "\nOpen the catalog and click Rescan to see it update (npm run dev).",
+            : "\nOpen the catalog and click Rescan to see it update (npm run dev:portless).",
     );
 }
 
@@ -542,7 +542,7 @@ function cmdSetAll(opts) {
     if (dry) {
         console.log("Re-run without --dry-run to apply.");
     } else {
-        console.log("Open the catalog and click Rescan to see it (npm run dev).");
+        console.log("Open the catalog and click Rescan to see it (npm run dev:portless).");
     }
 }
 

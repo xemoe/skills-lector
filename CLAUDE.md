@@ -48,7 +48,7 @@ npm run start:portless  # production server behind portless — https://lector-p
 
 After a fresh clone, run `npm run install:all` — a plain root `npm install` only covers the orchestrator, which has no dependencies.
 
-No test runner configured. `npm run build` is the type-correctness check; `npm run dev` is the feedback loop. Self-contained assert tests (`*.test.mjs`) sit in `apps/web/lib/` and `packages/presets/src/`; run one with `node --experimental-strip-types <file>` (Node 22+).
+No test runner configured. `npm run build` is the type-correctness check; `npm run dev:portless` is the feedback loop. Self-contained assert tests (`*.test.mjs`) sit in `apps/web/lib/` and `packages/presets/src/`; run one with `node --experimental-strip-types <file>` (Node 22+). Coverage targets and E2E tests do not apply here: for new logic, add or extend one of these assert tests, and check UI changes in the running app.
 
 ### Portless (HTTPS local URLs)
 
@@ -89,7 +89,7 @@ The mutating package. SQLite at `~/.skills-lector/presets.db` (override via `SKI
 
 ### Web UI — `apps/web`
 
-Pages are `dynamic = "force-dynamic"` Server Components: they call the readers / SQLite directly, seed a per-request TanStack `QueryClient` (`setQueryData` + `<HydrationBoundary>`), and render client explorers — **no client fetch on first paint**. Client components then subscribe via `components/{scanner,presets,cheats}/use-*-queries.ts`; the matching `/api/*` routes back the `?force=1` Rescan and mutations (favorite, preset apply, pins), which optimistically patch the cache then invalidate.
+Pages are `dynamic = "force-dynamic"` Server Components: they call the readers / SQLite directly, seed a per-request TanStack `QueryClient` (`setQueryData` + `<HydrationBoundary>`), and render client explorers — **no client fetch on first paint**. Client components then subscribe via `components/{scanner,presets,cheats}/use-*-queries.ts`; the matching `/api/*` routes back the `?force=1` Rescan and mutations (favorite, preset apply, pins), which optimistically patch the cache then invalidate. The routes return their data directly, and errors as `{ error }` with an HTTP status. Follow that shape; do not wrap responses in a success/data/error envelope.
 
 Catalogs (list + `/[id]` detail): **Skills** `/` & `/skills/[id]`, **Commands** `/commands`, **Hooks** `/hooks`, **Cheats** `/cheats`, **Flows** `/flows` (+ `/flows/[id]`, `/flows/new`). Other pages: **Presets** `/presets` (+ `/presets/new`, `/presets/[id]`, `/presets/log`), **Discover** `/discover`, plus `/analytic`, `/graph`, `/sources`, `/usecase`. Explorer filter/sort/page state lives in the **URL** — the Cheats and Flows explorers each share a pure filter module (`lib/cheats-filter.ts`, `lib/flow-filter.ts`) between their list and the detail page's prev/next/back nav (and the Flows detail's flow-switcher dropdown) so all surfaces walk the identical filtered list.
 

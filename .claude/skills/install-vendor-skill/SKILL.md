@@ -48,7 +48,7 @@ Run the script with `--help` for the full option list. It needs no dependencies 
    - If a name is ambiguous, the script prints the matching paths — re-run `install` with one of those paths.
    - Add `--as <name>` to install under a different directory name.
    - If a skill with the same name is already installed at the target, the script **stops and prints a comparison table** instead of overwriting silently — see [Handling install conflicts](#handling-install-conflicts).
-4. **Confirm** — run `installed --target <same target>`, or open the catalog (`npm run dev`) and click Rescan to see it listed.
+4. **Confirm** — run `installed --target <same target>`, or open the catalog (`npm run dev:portless`) and click Rescan to see it listed.
 
 ## Handling install conflicts
 

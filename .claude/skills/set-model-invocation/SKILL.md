@@ -77,7 +77,7 @@ Always **run `list` first** — it gives you the exact names and current values.
    - If a name is ambiguous across the personal and project directories, the
      script prints both paths — re-run with the full file path instead.
 4. **Confirm.** The script prints the before → after state. The user can open the
-   catalog (`npm run dev`) and click Rescan to see the badge change.
+   catalog (`npm run dev:portless`) and click Rescan to see the badge change.
 
 ## Auditing — disable model invocation everywhere, then re-enable the vetted ones
 

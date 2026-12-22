@@ -14,7 +14,7 @@ guidance from the user's installed Claude Skills, Plugins, and Commands, then
 on the flow.
 
 This command reads and writes through the running Skills Lector dev server's API,
-so that server must be up (`npm run dev` / `npm run dev:portless`).
+so that server must be up (`npm run dev:portless`).
 
 ## Steps
 
