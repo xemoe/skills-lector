@@ -19,7 +19,7 @@ Interpret the arguments against the list above:
   `node .claude/skills/install-vendor-skill/scripts/vendor-skills.mjs install <name> --target <target>`
   - `<target>` defaults to `personal` (`~/.claude/skills/`, usable in every project). Use `project` (`.claude/skills/`, this repo only) when the arguments contain the word `project` or `--target project`.
   - If the requested name is not in the list above, do not guess — tell the user and show the available names.
-  - **Never** pass `--force`; that flag has been removed. **Never** add `--on-conflict` on this first attempt — run the bare install and let the conflict detector run.
+  - Run the bare install first, with no `--on-conflict`, so that the conflict detector runs.
 - **No skill name was given** — show the available skills from the list above, ask which one to install and whether to install it for `personal` (everywhere) or `project` (this repo only), then install it.
 
 ### If the script reports a conflict (exit code 2)

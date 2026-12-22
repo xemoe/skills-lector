@@ -1,6 +1,6 @@
 ---
 name: install-vendor-skill
-description: Install Claude Skills that are vendored as git submodules under ./vendor into a skills directory Claude Code scans, so they become usable. Use this whenever the user wants to install, deploy, add, enable, or list a skill from the vendor/ directory or a vendored skills repository (such as 9arm-skills) — phrasings like "install the debug-mantra skill", "list the vendored skills", "add a skill from vendor", "ติดตั้ง skill จาก vendor", "deploy a skill from the submodule", or naming a skill that lives under vendor/. Also use it to vendor a new skills repository as a git submodule under vendor/, or to update vendored repos. Trigger even when the user does not say "vendor" explicitly but is clearly asking to pull in or enable one of the skills that live in this repo's submodules.
+description: Install Claude Skills vendored as git submodules under ./vendor into a skills directory Claude Code scans. Use when the user wants to list, install or enable a vendored skill, vendor a new skills repository, or update vendored repos, in English or Thai, even if they name only the skill.
 ---
 
 # Install Vendor Skill
@@ -14,7 +14,7 @@ External Claude Skills are vendored into this repo as **git submodules under `ve
 - **Installing a skill means copying that skill directory** into a location Claude Code discovers:
   - **personal** — `~/.claude/skills/` — the skill works in every project.
   - **project** — `<repo>/.claude/skills/` — the skill works only in this repo.
-- This repo lives on an exFAT volume, which cannot store symlinks, so installing **copies** the folder rather than linking it. That means an installed skill is a snapshot — to pick up upstream changes, re-run install and pick the `override` resolution when prompted (see [Handling install conflicts](#handling-install-conflicts)).
+- A checkout of this repo can be on an exFAT volume, which cannot store symlinks, so installing **copies** the folder rather than linking it. That means an installed skill is a snapshot — to pick up upstream changes, re-run install and pick the `override` resolution when prompted (see [Handling install conflicts](#handling-install-conflicts)).
 
 ## Helper script
 

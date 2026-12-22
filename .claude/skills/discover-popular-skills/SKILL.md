@@ -1,6 +1,6 @@
 ---
 name: discover-popular-skills
-description: Find the most popular Claude Skills / slash-command repositories on GitHub, present a ranked top-10, and clone the chosen ones into ./vendor as git submodules. Use this whenever the user wants to discover, find, browse, search for, or explore popular Claude skills, Claude Code skills, or skill repositories — phrasings like "find popular Claude skills", "discover skills on GitHub", "what are the most popular Claude Code skills", "show me top Claude skills repos", "vendor a popular skill", or Thai phrasings such as "หา skill ยอดนิยม", "ค้นหา skill บน GitHub", "discover Claude skill ยอดนิยม", "ดู skill ที่คนใช้กันเยอะ". Also use it to refresh the discovery list after the GitHub repos may have changed, or to clone a discovered repo into vendor/. Trigger even when the user does not say "discover" literally but is clearly asking to find or browse popular Claude skills on GitHub.
+description: Find the most popular Claude Skills / slash-command repositories on GitHub, present a ranked top-10, and clone the chosen ones into ./vendor as git submodules. Use when the user wants to find, browse or refresh a list of popular Claude skills or skill repositories, or to vendor one of them, in English or Thai.
 ---
 
 # Discover Popular Skills
@@ -104,7 +104,7 @@ Written at `.discover/results.json` at the repo root. The directory is git-ignor
 Notes:
 
 - Vendored status is **not stored** in the manifest. The `/discover` page (and the `status` subcommand) compute it at read time by cross-referencing `.gitmodules`, so the badge stays accurate even when the manifest predates a `clone`.
-- Always overwrite the manifest atomically (`writeFileSync` after `mkdirSync` of `.discover/`).
+- The script writes the whole manifest with one `writeFileSync`, after `mkdirSync` of `.discover/`.
 
 ## When the user is just exploring
 
@@ -118,4 +118,4 @@ GitHub star counts move. Re-run `search` to overwrite the manifest with a fresh 
 
 - GitHub search relevance is noisy. The default queries lean on `topic:claude-skills` and `topic:claude-code` to keep the signal high; widen with `--queries` only if the user complains about missing results.
 - The submodule entries are staged, not committed. Surface that fact when you finish, and let the user decide whether to commit and push.
-- This repo lives on an exFAT volume on the dev machine — that is fine for `git submodule add` (it stores objects, not symlinks), but the cloned working tree is what `install-vendor-skill` copies later, so a successful clone here is enough.
+- A checkout of this repo can be on an exFAT volume — that is fine for `git submodule add` (it stores objects, not symlinks), but the cloned working tree is what `install-vendor-skill` copies later, so a successful clone here is enough.

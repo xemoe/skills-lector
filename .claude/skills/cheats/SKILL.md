@@ -5,8 +5,8 @@ description: Build a reusable prompt cheat sheet from this machine's Claude sess
 
 # Cheats — mine and curate reusable prompts
 
-Turns the user's past Claude prompts into a curated, reusable library stored in
-`presets.db`, surfaced by the Skills Lector `/cheats` web page. The pipeline is
+Turns the user's past Claude prompts into a curated, reusable library stored as
+markdown files under `~/.skills-lector/store/cheats/`, surfaced by the Skills Lector `/cheats` web page. The pipeline is
 three steps; you (Claude) are the middle step.
 
 ## Pipeline

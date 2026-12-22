@@ -24,7 +24,7 @@ apps/web/
   sample-skills/        Bundled examples (dashboard is never empty)
   scripts/              exfat-readlink-fix.cjs (the exFAT build shim)
 packages/core/src/      scanner, command-scanner, hook-scanner, discover, parsers, frontmatter, pipeline, git, usage, cache, activity, marketplace, types
-packages/presets/src/   presets, pinned, cheats, cheats-store, flows, flows-store, now, activate, diff, enrich, events, frontmatter, identity, log, membership, db, types, util, schema.sql, migrations/ (001 only — cheats/flows tables removed)
+packages/presets/src/   presets, pinned, cheats, cheats-store, flows, flows-store, now, activate, diff, enrich, events, frontmatter, identity, log, membership, db, types, util, schema.sql, migrations/
 .claude/                This repo's own skills + slash commands
 vendor/                 External skills repos as git submodules
 ```
@@ -48,7 +48,7 @@ npm run start:portless  # production server behind portless — https://lector-p
 
 After a fresh clone, run `npm run install:all` — a plain root `npm install` only covers the orchestrator, which has no dependencies.
 
-No test runner configured. `npm run build` is the type-correctness check; `npm run dev` is the feedback loop. One self-contained assert test covers the flow-resolve helpers: `node --experimental-strip-types apps/web/lib/flow-resolve.test.mjs` (Node 22+).
+No test runner configured. `npm run build` is the type-correctness check; `npm run dev` is the feedback loop. Self-contained assert tests (`*.test.mjs`) sit in `apps/web/lib/` and `packages/presets/src/`; run one with `node --experimental-strip-types <file>` (Node 22+).
 
 ### Portless (HTTPS local URLs)
 
@@ -56,13 +56,13 @@ No test runner configured. `npm run build` is the type-correctness check; `npm r
 
 ## Critical: exFAT build constraint
 
-This project sits on an exFAT volume. exFAT cannot store symlinks, and on it `fs.readlink` throws `EISDIR` instead of POSIX `EINVAL`, crashing standard Node tooling (`EISDIR: illegal operation ... readlink`). Consequences:
+This project must also build from a checkout on an exFAT volume. exFAT cannot store symlinks, and on it `fs.readlink` throws `EISDIR` instead of POSIX `EINVAL`, crashing standard Node tooling (`EISDIR: illegal operation ... readlink`). Consequences:
 
 - **Build with Turbopack only** (`next build --turbopack`). The webpack builder crashes; the npm scripts already pass `--turbopack`.
 - **Do not remove `apps/web/scripts/exfat-readlink-fix.cjs`** — it shims `fs.readlink` (`EISDIR`→`EINVAL`), loaded via `NODE_OPTIONS=--require` in every `apps/web` npm script.
 - **Use npm, not pnpm**; **no npm workspaces** — both rely on symlinks/renames that fail on exFAT.
 
-Moving to an NTFS drive would make all of the above unnecessary.
+A checkout on a volume with symlinks (NTFS, APFS) does not hit these limits. Keep the rules there too, so the exFAT checkout still builds.
 
 ## Architecture
 
@@ -81,11 +81,11 @@ Scan roots + OS-specific locations live in `claude-paths.ts` / `config.ts`.
 
 ### Presets, Cheats + Flows — `packages/presets`
 
-The mutating package. SQLite at `~/.skills-lector/presets.db` (override via `SKILLS_LECTOR_PRESETS_DB` env or `dbPath` in config; file + parent auto-created) holds **presets, pins, and the apply log only**. Forward-only, idempotent migrations in `migrations/` (cheats/flows tables were removed; the one-time `packages/presets/scripts/migrate-to-files.mjs` moved those rows to files). Cheats and Flows are now plain files under `~/.skills-lector/store/`, written by `.mjs` store modules so offline scripts can use them without a running server.
+The mutating package. SQLite at `~/.skills-lector/presets.db` (override via `SKILLS_LECTOR_PRESETS_DB` env or `dbPath` in config; file + parent auto-created) holds **presets, pins, and the apply log only**. Forward-only, idempotent migrations in `migrations/`. Cheats and Flows are plain files under `~/.skills-lector/store/`, written by `.mjs` store modules so offline scripts can use them without a running server.
 
 - **Presets** — `applyPreset()` scans personal-scope items, diffs with the pure `computeApplyDiff()`, then atomically writes each item's `disable-model-invocation` frontmatter (temp file + rename, exFAT-safe). Partial-success: per-file errors are logged and status set to `partial`; there's no global fs+DB transaction, so the next apply re-converges from the filesystem. Pinned items always stay enabled. Logged in `apply_log*`; `active_preset` is a singleton row. (Same frontmatter field as the `set-model-invocation` skill, but bulk/runtime vs per-item/authoring.)
 - **Cheats** — each cheat is a markdown file at `~/.skills-lector/store/cheats/<id>.md` (YAML frontmatter holds scalar fields + the short `improved`; the file body is the verbatim `original`; the numeric id is the filename). File format and I/O live in `cheats-store.mjs`, shared by `cheats.ts` (the typed read surface + `setFavorite` mutation) and `scripts/import-cheats.mjs` (bulk writer; no SQLite; run by the `cheats` skill / `/skill-lector:cheats` command).
-- **Flows** — each flow is a JSON file at `~/.skills-lector/store/flows/<slug>.json` (the full Flow object; numeric id preserved inside; filename is the slug). File format and I/O live in `flows-store.mjs`; `flows.ts` is the typed surface: CRUD via `createFlow`/`updateFlow`/`setFlowSteps`/`deleteFlow`; `seedFlows()` auto-generates starters by grouping cheats on `intent` (idempotent — skips existing slugs, caps at 8 steps); `setFlowEnhanced()` persists the per-step skill-aware rewrite (`enhanced` JSON, keyed by `cheatId` so it survives reorder; each step holds three length `variants` — `short`/`long`/`precise` — the pipeline cards preview `short`, the step drawer stacks all three, and the combined-prompt copy picks one; legacy single-string rewrites migrate to all three variants on read). Served by `/api/flows/*`; `GET /api/flows/[id]/enhance` assembles the flow's combined prompt plus the installed skills/commands catalog for the `/skill-lector:flow-enhance` command to rewrite each step and POST back. No junction table — step→cheat integrity is app-level only. (Existing DB rows are migrated once by `packages/presets/scripts/migrate-to-files.mjs`.)
+- **Flows** — each flow is a JSON file at `~/.skills-lector/store/flows/<slug>.json` (the full Flow object; numeric id preserved inside; filename is the slug). File format and I/O live in `flows-store.mjs`; `flows.ts` is the typed surface: CRUD via `createFlow`/`updateFlow`/`setFlowSteps`/`deleteFlow`; `seedFlows()` auto-generates starters by grouping cheats on `intent` (idempotent — skips existing slugs, caps at 8 steps); `setFlowEnhanced()` persists the per-step skill-aware rewrite (`enhanced` JSON, keyed by `cheatId` so it survives reorder; each step holds three length `variants` — `short`/`long`/`precise` — the pipeline cards preview `short`, the step drawer stacks all three, and the combined-prompt copy picks one; legacy single-string rewrites migrate to all three variants on read). Served by `/api/flows/*`; `GET /api/flows/[id]/enhance` assembles the flow's combined prompt plus the installed skills/commands catalog for the `/skill-lector:flow-enhance` command to rewrite each step and POST back. No junction table — step→cheat integrity is app-level only.
 
 ### Web UI — `apps/web`
 
